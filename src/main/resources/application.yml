@@ -1,0 +1,29 @@
+server:
+  port: 9090
+application:
+  name: keycloak-app
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/spring_study
+    username: postgres
+    password: postgres
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+      format_sql: true
+  flyway:
+    enabled: true
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/paz
+keycloak:
+  admin:
+    server-url: http://localhost:8080
+    realm: paz
+    client-id: paz_api
+    client-secret: ${KEYCLOAK_API_TOKEN}
